@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="page-stack" wx:if="{{order}}">
+    <view class="section-card">
+      <view class="card-title">服务评价</view>
+      <view class="subtext" style="margin-top:8rpx;">请为本次服务体验打分并留下你的真实反馈。</view>
+    </view>
+
+    <view class="section-card">
+      <view class="kv"><view class="kv__key">订单编号</view><view class="kv__value">{{order.id}}</view></view>
+      <view class="kv"><view class="kv__key">预约时间</view><view class="kv__value">{{order.scheduleText}}</view></view>
+      <view class="kv"><view class="kv__key">服务地址</view><view class="kv__value">{{order.addressText}}</view></view>
+    </view>
+
+    <view class="section-card">
+      <view class="form-item">
+        <view class="form-label">服务评分</view>
+        <view class="review-stars-panel">
+          <view
+            wx:for="{{stars}}"
+            wx:key="*this"
+            class="review-star-button"
+            data-value="{{item}}"
+            bindtap="selectRating"
+          >
+            <text class="review-star-icon {{rating >= item ? 'review-star-icon--active' : ''}}">★</text>
+          </view>
+        </view>
+        <view class="review-rating-hint">{{ratingHint}}</view>
+      </view>
+      <view class="form-item">
+        <view class="form-label">评价内容</view>
+        <textarea class="form-textarea" placeholder="欢迎填写服务态度、准时程度、清洁效果等体验" maxlength="200" value="{{content}}" bindinput="handleContentInput"></textarea>
+      </view>
+    </view>
+
+    <view class="bottom-bar">
+      <button class="primary-btn booking-submit-btn" bindtap="submitReview" loading="{{submitting}}" disabled="{{submitting}}">{{submitting ? '提交中...' : '提交评价'}}</button>
+    </view>
+  </view>
+  <view class="empty-hint" wx:else>暂无可评价订单。</view>
+</view>

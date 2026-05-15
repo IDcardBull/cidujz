@@ -1,0 +1,137 @@
+<view class="container">
+  <view class="page-stack" wx:if="{{settings}}">
+    <view class="section-card">
+      <view class="card-title">系统设置</view>
+      <view class="subtext" style="margin-top:8rpx;">这里集中展示服务范围说明、联系电话、服务时段、公告、地图定位与师傅群派单配置。</view>
+    </view>
+
+    <view class="admin-manage-card">
+      <view class="section-title" style="margin-bottom:12rpx;">
+        <view class="card-title">服务范围 / 小区白名单</view>
+        <view class="status-pill">{{rangeForm.enabled ? '已启用' : '未启用'}}</view>
+      </view>
+      <view class="form-item">
+        <view class="form-label">覆盖区域说明</view>
+        <textarea class="form-textarea" placeholder="例如：珠山区已开通部分小区服务" value="{{rangeForm.areasText}}" data-field="areasText" bindinput="handleRangeInput"></textarea>
+      </view>
+      <view class="form-item">
+        <view class="form-label">预约限制说明</view>
+        <textarea class="form-textarea" placeholder="例如：未在小区白名单内的地址暂不支持预约" value="{{rangeForm.limitText}}" data-field="limitText" bindinput="handleRangeInput"></textarea>
+      </view>
+      <view class="form-item">
+        <view class="form-label">白名单总开关</view>
+        <switch checked="{{rangeForm.enabled}}" bindchange="handleRangeSwitch" color="#1f6b5c" />
+      </view>
+      <view class="kv"><view class="kv__key">当前小区数</view><view class="kv__value">{{communityCount}} 个</view></view>
+      <view class="order-action-row">
+        <button class="secondary-btn" bindtap="goToCommunityManage">管理服务小区</button>
+        <button class="primary-btn" bindtap="saveRangeSettings" loading="{{savingRange}}" disabled="{{savingRange}}">{{savingRange ? '保存中...' : '保存说明'}}</button>
+      </view>
+    </view>
+
+    <view class="admin-manage-card">
+      <view class="section-title" style="margin-bottom:12rpx;">
+        <view class="card-title">服务时段</view>
+        <view class="status-pill">{{settings.serviceTime.statusText}}</view>
+      </view>
+      <view class="kv"><view class="kv__key">工作日</view><view class="kv__value">{{settings.serviceTime.weekdayText}}</view></view>
+      <view class="kv"><view class="kv__key">周末</view><view class="kv__value">{{settings.serviceTime.weekendText}}</view></view>
+      <view class="kv"><view class="kv__key">节假日说明</view><view class="kv__value">{{settings.serviceTime.holidayText}}</view></view>
+    </view>
+
+    <view class="admin-manage-card">
+      <view class="section-title" style="margin-bottom:12rpx;">
+        <view class="card-title">客服电话与公告</view>
+        <view class="status-pill">{{settings.contact.published ? '已发布' : '未发布'}}</view>
+      </view>
+      <view class="form-item">
+        <view class="form-label">客服电话</view>
+        <input class="form-input" placeholder="请输入客服电话" value="{{contactForm.phoneText}}" data-field="phoneText" bindinput="handleInput" />
+      </view>
+      <view class="form-item">
+        <view class="form-label">首页公告</view>
+        <textarea class="form-textarea" placeholder="请输入要展示的公告内容" value="{{contactForm.noticeText}}" data-field="noticeText" bindinput="handleInput"></textarea>
+      </view>
+      <view class="order-action-row">
+        <view class="secondary-btn">当前：{{settings.contact.phoneText}}</view>
+        <button class="primary-btn" bindtap="saveContactSettings" loading="{{saving}}" disabled="{{saving}}">{{saving ? '发布中...' : '保存并发布'}}</button>
+      </view>
+    </view>
+
+    <view class="admin-manage-card">
+      <view class="section-title" style="margin-bottom:12rpx;">
+        <view class="card-title">管理员授权</view>
+        <view class="status-pill">仅管理员可操作</view>
+      </view>
+      <view class="form-item">
+        <view class="form-label">用户手机号</view>
+        <input class="form-input" placeholder="请输入要查询的用户手机号" value="{{adminForm.phone}}" bindinput="handleAdminPhoneInput" />
+      </view>
+      <view class="notice">请先让对方登录过小程序，再按手机号查询并设置管理员权限。</view>
+      <view class="order-action-row">
+        <button class="primary-btn" bindtap="searchUsers" loading="{{searchingUsers}}" disabled="{{searchingUsers}}">{{searchingUsers ? '查询中...' : '查询用户'}}</button>
+      </view>
+      <view wx:if="{{matchedUsers.length}}" class="admin-user-list">
+        <view wx:for="{{matchedUsers}}" wx:key="id" class="admin-user-card">
+          <view class="admin-user-card__head">
+            <view>
+              <view class="card-title">{{item.name || '未命名用户'}}</view>
+              <view class="meta-text" style="margin-top:8rpx;">手机号：{{item.phone || '未填写'}}</view>
+            </view>
+            <view class="status-pill">{{item.role === 'admin' ? '管理员' : '普通用户'}}</view>
+          </view>
+          <view class="meta-text" style="margin-top:12rpx;">OpenID：{{item.openid || '无'}}</view>
+          <view class="order-action-row" style="margin-top:18rpx;">
+            <button class="secondary-btn" data-user-id="{{item.id}}" data-role="user" bindtap="handleRoleChange" loading="{{updatingRoleUserId === item.id && item.role !== 'user'}}" disabled="{{updatingRoleUserId === item.id || item.role === 'user'}}">取消管理员</button>
+            <button class="primary-btn" data-user-id="{{item.id}}" data-role="admin" bindtap="handleRoleChange" loading="{{updatingRoleUserId === item.id && item.role !== 'admin'}}" disabled="{{updatingRoleUserId === item.id || item.role === 'admin'}}">设为管理员</button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="admin-manage-card">
+      <view class="section-title" style="margin-bottom:12rpx;">
+        <view class="card-title">腾讯地图定位能力</view>
+        <view class="status-pill">{{settings.map.enabled ? '已启用' : '未启用'}}</view>
+      </view>
+      <view class="form-item">
+        <view class="form-label">腾讯地图 Key</view>
+        <input class="form-input" placeholder="请输入腾讯位置服务 Key" value="{{mapForm.tencentKey}}" data-field="tencentKey" bindinput="handleMapInput" />
+      </view>
+      <view class="form-item">
+        <view class="form-label">地图能力开关</view>
+        <switch checked="{{mapForm.enabled}}" bindchange="handleMapSwitch" color="#1f6b5c" />
+      </view>
+      <view class="notice">建议在腾讯位置服务控制台创建 WebService Key，并在允许的域名 / IP 中配置微信云函数调用环境。地址编辑页会用它做逆地理解析。</view>
+      <view class="order-action-row">
+        <button class="secondary-btn" bindtap="testMapAbility" loading="{{testingMap}}" disabled="{{testingMap}}">{{testingMap ? '测试中...' : '测试定位解析'}}</button>
+        <button class="primary-btn" bindtap="saveMapSettings" loading="{{savingMap}}" disabled="{{savingMap}}">{{savingMap ? '保存中...' : '保存地图设置'}}</button>
+      </view>
+    </view>
+
+    <view class="admin-manage-card">
+      <view class="section-title" style="margin-bottom:12rpx;">
+        <view class="card-title">企业微信群派单</view>
+        <view class="status-pill">{{settings.dispatch.enabled ? '已启用' : '未启用'}}</view>
+      </view>
+      <view class="form-item">
+        <view class="form-label">Webhook 地址</view>
+        <textarea class="form-textarea" placeholder="请输入企业微信群机器人 Webhook" value="{{dispatchForm.webhookUrl}}" data-field="webhookUrl" bindinput="handleDispatchInput"></textarea>
+      </view>
+      <view class="form-item">
+        <view class="form-label">签名密钥（可选）</view>
+        <input class="form-input" placeholder="如果群机器人启用了签名校验，再填写 secret" value="{{dispatchForm.secret}}" data-field="secret" bindinput="handleDispatchInput" />
+      </view>
+      <view class="form-item">
+        <view class="form-label">自动派单开关</view>
+        <switch checked="{{dispatchForm.enabled}}" bindchange="handleDispatchSwitch" color="#1f6b5c" />
+      </view>
+      <view class="notice">建议在企业微信群中添加群机器人，复制 Webhook 地址填入这里。支付成功后，系统会自动把订单派送到师傅群。</view>
+      <view class="order-action-row">
+        <button class="secondary-btn" bindtap="testDispatch" loading="{{testingDispatch}}" disabled="{{testingDispatch}}">{{testingDispatch ? '测试中...' : '发送测试消息'}}</button>
+        <button class="primary-btn" bindtap="saveDispatchSettings" loading="{{savingDispatch}}" disabled="{{savingDispatch}}">{{savingDispatch ? '保存中...' : '保存派单设置'}}</button>
+      </view>
+    </view>
+  </view>
+  <view class="empty-hint" wx:else>暂无系统设置数据。</view>
+</view>

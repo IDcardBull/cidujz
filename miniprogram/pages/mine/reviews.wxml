@@ -1,0 +1,56 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="section-card review-hero">
+      <view>
+        <view class="card-title">我的评价</view>
+        <view class="subtext" style="margin-top:8rpx;">已提交的服务评价会展示在这里，风格更接近日常家政小程序。</view>
+      </view>
+      <view class="review-hero__stats">
+        <view class="review-hero__stat">
+          <view class="review-hero__value">{{reviewStats.total}}</view>
+          <view class="review-hero__label">累计评价</view>
+        </view>
+        <view class="review-hero__stat">
+          <view class="review-hero__value">{{reviewStats.averageText}}</view>
+          <view class="review-hero__label">平均评分</view>
+        </view>
+        <view class="review-hero__stat">
+          <view class="review-hero__value">{{reviewStats.goodRateText}}</view>
+          <view class="review-hero__label">好评率</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="review-card" wx:for="{{reviews}}" wx:key="id" bindtap="goToOrderDetail" data-id="{{item.orderId}}">
+      <view class="review-card__head">
+        <view>
+          <view class="card-title">{{item.title}}</view>
+          <view class="meta-text" style="margin-top:8rpx;">{{item.category}} · {{item.dateText}}</view>
+        </view>
+        <view class="section-title__link">查看订单</view>
+      </view>
+
+      <view class="review-stars-row">
+        <view class="review-stars">
+          <text wx:for="{{item.stars}}" wx:key="id" class="review-star {{item.filled ? 'review-star--filled' : ''}}">★</text>
+        </view>
+        <view class="review-score">{{item.ratingText}}</view>
+      </view>
+
+      <view class="review-tags" wx:if="{{item.tags.length}}">
+        <view class="review-tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</view>
+      </view>
+
+      <view class="review-content">{{item.content}}</view>
+
+      <view class="review-meta">
+        <view class="review-meta__item">服务时间：{{item.scheduleText}}</view>
+        <view class="review-meta__item">服务地址：{{item.addressText}}</view>
+      </view>
+    </view>
+
+    <view class="section-card" wx:if="{{!reviews.length}}">
+      <view class="empty-hint">你还没有提交过服务评价，完成服务后可以去订单详情页评价。</view>
+    </view>
+  </view>
+</view>

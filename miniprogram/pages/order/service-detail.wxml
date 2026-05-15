@@ -1,0 +1,64 @@
+<view class="container">
+  <view class="page-stack" wx:if="{{order && service}}">
+    <view class="section-card">
+      <view class="section-title">
+        <view>
+          <view class="card-title">{{service.title}}</view>
+          <view class="meta-text" style="margin-top:8rpx;">订单进度：{{progressText}}</view>
+        </view>
+        <view class="status-pill">服务订单</view>
+      </view>
+
+      <view class="progress-track">
+        <view class="progress-step {{item.state === 'done' ? 'progress-step--done' : item.state === 'current' ? 'progress-step--current' : ''}}" wx:for="{{progressSteps}}" wx:key="id">
+          <view class="progress-step__dot"></view>
+          <view class="progress-step__label">{{item.label}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="kv"><view class="kv__key">预约时间</view><view class="kv__value">{{order.scheduleText}}</view></view>
+      <view class="kv"><view class="kv__key">服务分类</view><view class="kv__value">{{order.serviceCategory || service.category}}</view></view>
+      <view class="kv"><view class="kv__key">服务规格</view><view class="kv__value">{{order.specText || '标准服务'}}</view></view>
+      <view class="kv"><view class="kv__key">附加服务</view><view class="kv__value">{{order.addonText || '无附加服务'}}</view></view>
+      <view class="kv"><view class="kv__key">联系人</view><view class="kv__value">{{order.contactText}}</view></view>
+      <view class="kv"><view class="kv__key">完整地址</view><view class="kv__value">{{order.addressText}}</view></view>
+      <view class="kv"><view class="kv__key">地图定位</view><view class="kv__value">{{getMapLocationText(order)}}</view></view>
+      <view class="kv"><view class="kv__key">坐标信息</view><view class="kv__value">{{getCoordinateText(order)}}</view></view>
+      <view class="kv"><view class="kv__key">实付金额</view><view class="kv__value">{{order.amountText}}</view></view>
+      <view class="kv"><view class="kv__key">评价状态</view><view class="kv__value">{{getReviewStatusText(order)}}</view></view>
+      <view class="kv"><view class="kv__key">售后状态</view><view class="kv__value">{{getAfterSaleStatusText(order)}}</view></view>
+      <view class="kv" wx:if="{{order.tradeNo}}"><view class="kv__key">支付流水</view><view class="kv__value">{{order.tradeNo}}</view></view>
+      <view class="kv" wx:if="{{order.cancelReason}}"><view class="kv__key">取消原因</view><view class="kv__value">{{order.cancelReason}}</view></view>
+    </view>
+
+    <view class="section-card" wx:if="{{hasReviewed}}">
+      <view class="section-title"><view class="section-title__text">我的评价</view></view>
+      <view class="kv"><view class="kv__key">评分</view><view class="kv__value">{{order.reviewRating}} 星</view></view>
+      <view class="subtext" style="margin-top:12rpx;">{{order.reviewContent || '用户未填写文字评价'}}</view>
+    </view>
+
+    <view class="section-card" wx:if="{{order.afterSaleStatus !== 'none'}}">
+      <view class="section-title"><view class="section-title__text">售后信息</view></view>
+      <view class="kv"><view class="kv__key">售后类型</view><view class="kv__value">{{order.afterSaleType}}</view></view>
+      <view class="kv"><view class="kv__key">问题描述</view><view class="kv__value">{{order.afterSaleReason}}</view></view>
+      <view class="kv" wx:if="{{order.afterSaleRemark}}"><view class="kv__key">补充说明</view><view class="kv__value">{{order.afterSaleRemark}}</view></view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">订单备注</view></view>
+      <view class="subtext">{{order.remark || '暂无备注'}}</view>
+    </view>
+
+    <view class="bottom-bar bottom-bar--wrap">
+      <view class="secondary-btn" bindtap="handleContact">联系客服</view>
+      <button class="primary-btn booking-submit-btn" wx:if="{{canPay}}" bindtap="handlePayOrder" loading="{{paying}}" disabled="{{paying}}">{{paying ? '支付中...' : '立即支付'}}</button>
+      <view class="primary-btn" wx:elif="{{canReview}}" bindtap="goToReview">去评价</view>
+      <view class="warn-btn" wx:elif="{{canCancel}}" bindtap="handleCancelOrder">取消订单</view>
+      <view class="secondary-btn" wx:else>{{order.status === 'pending_service' || order.status === 'in_service' ? '等待管理员确认完成' : '当前状态不可操作'}}</view>
+      <view class="warn-btn" wx:if="{{canApplyAfterSale}}" bindtap="goToAfterSale">申请售后</view>
+    </view>
+  </view>
+  <view class="empty-hint" wx:else>暂无服务订单数据。</view>
+</view>

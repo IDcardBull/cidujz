@@ -1,0 +1,61 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="hero-card">
+      <view class="card-title" style="color:#fff;font-size:40rpx;">管理工作台</view>
+      <view class="subtext" style="color:rgba(255,255,255,0.78);margin-top:8rpx;">订单处理、服务运营、商品管理与系统配置总览</view>
+      <view class="stat-row" style="margin-top:24rpx;gap:18rpx;">
+        <view class="metric-card" style="background:rgba(255,255,255,0.14);color:#fff;flex:1;">
+          <view class="metric-card__value" style="color:#fff;">28</view>
+          <view class="meta-text" style="color:rgba(255,255,255,0.8);">今日订单</view>
+        </view>
+        <view class="metric-card" style="background:rgba(255,255,255,0.14);color:#fff;flex:1;">
+          <view class="metric-card__value" style="color:#fff;">6</view>
+          <view class="meta-text" style="color:rgba(255,255,255,0.8);">待处理</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">管理入口</view></view>
+      <view class="grid-two">
+        <view class="menu-card" bindtap="goToOrderList"><view class="card-title">服务订单</view><view class="meta-text">查看服务订单 / 跟进状态 / 派单</view></view>
+        <view class="menu-card" bindtap="goToProductOrders"><view class="card-title">商品订单</view><view class="meta-text">查看商品购买订单与配送进度</view></view>
+        <view class="menu-card" bindtap="goToRecycleOrders"><view class="card-title">回收订单</view><view class="meta-text">查看家电回收申请与上门安排</view></view>
+        <view class="menu-card" bindtap="goToServiceManage"><view class="card-title">服务管理</view><view class="meta-text">项目价格 / 图文视频 / 上下架</view></view>
+        <view class="menu-card" bindtap="goToProductManage"><view class="card-title">商品管理</view><view class="meta-text">库存 / 标签 / 图文视频 / 上下架</view></view>
+        <view class="menu-card" bindtap="goToActivityManage"><view class="card-title">Banner / 活动管理</view><view class="meta-text">配置首页 Banner 文案、跳转目标与活动状态</view></view>
+        <view class="menu-card" bindtap="goToSettings"><view class="card-title">系统设置</view><view class="meta-text">服务范围 / 时段 / 电话 / 公告</view></view>
+        <view class="menu-card" bindtap="goToCommunityManage"><view class="card-title">服务小区</view><view class="meta-text">集中维护可预约小区白名单</view></view>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">最新公告</view></view>
+      <view class="notice">{{latestNotice || '暂无公告内容'}}</view>
+    </view>
+
+    <view class="section-card">
+      <view class="list-item" bindtap="goToOrderDetail">
+        <view>
+          <view class="card-title">订单 A2026001</view>
+          <view class="meta-text">日常保洁 · xx花园 5栋2单元1203</view>
+        </view>
+        <view class="status-pill">待跟进</view>
+      </view>
+      <view class="list-item" bindtap="goToRecycleOrders">
+        <view>
+          <view class="card-title">回收申请待处理</view>
+          <view class="meta-text">旧家电回收用户提交后可在这里查看与跟进</view>
+        </view>
+        <view class="warn-btn" style="width:160rpx;height:64rpx;">查看</view>
+      </view>
+      <view class="list-item" bindtap="goToSettings">
+        <view>
+          <view class="card-title">系统公告待发布</view>
+          <view class="meta-text">节假日服务时段需要提前通知用户</view>
+        </view>
+        <view class="status-pill">查看</view>
+      </view>
+    </view>
+  </view>
+</view>

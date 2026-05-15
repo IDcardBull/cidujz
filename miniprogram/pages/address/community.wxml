@@ -1,0 +1,24 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="search-bar search-bar--light">
+      <input class="form-input" placeholder="搜索小区名称或片区" value="{{keyword}}" bindinput="handleSearchInput" />
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">附近小区</view></view>
+      <view class="list-item" wx:for="{{communities}}" wx:key="id" data-id="{{item.id}}" bindtap="chooseCommunity">
+        <view>
+          <view class="card-title">{{item.name}}</view>
+          <view class="meta-text">{{item.area}}</view>
+        </view>
+        <view class="status-pill" wx:if="{{item.serviceable}}">可服务</view>
+        <view class="chip" wx:else>需确认</view>
+      </view>
+      <view class="empty-hint" wx:if="{{!communities.length}}">未找到匹配小区，请调整关键词重试。</view>
+    </view>
+
+    <view class="bottom-bar">
+      <view class="secondary-btn" bindtap="goBack">返回编辑地址</view>
+    </view>
+  </view>
+</view>

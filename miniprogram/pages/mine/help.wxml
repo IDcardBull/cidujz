@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="section-card">
+      <view class="card-title">帮助中心</view>
+      <view class="subtext" style="margin-top:8rpx;">下单、派单、上门、售后与回收相关常见问题说明。</view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">常见问题</view></view>
+      <view wx:for="{{faqList}}" wx:key="question" class="list-item" style="display:block;">
+        <view class="card-title">{{item.question}}</view>
+        <view class="meta-text" style="margin-top:12rpx;line-height:1.8;">{{item.answer}}</view>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">联系支持</view></view>
+      <view class="notice">工作时间建议为 08:00 - 21:00。若订单正在处理中，请优先通过订单详情页查看进度，再联系客服协助处理。</view>
+      <view class="primary-btn" style="margin-top:20rpx;" bindtap="handleContact">联系客服</view>
+    </view>
+  </view>
+</view>

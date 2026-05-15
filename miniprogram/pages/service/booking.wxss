@@ -1,0 +1,38 @@
+page {
+  --booking-active-bg: #1f6b5c;
+  --booking-active-text: #ffffff;
+  --booking-active-shadow: 0 10rpx 24rpx rgba(31, 107, 92, 0.22);
+}
+
+.booking-chip {
+  min-width: 168rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 22rpx;
+  background: #edf4f1;
+  color: #1f6b5c;
+  font-size: 26rpx;
+  line-height: 1.4;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.booking-chip--addon {
+  min-width: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.booking-chip--active {
+  background: var(--booking-active-bg);
+  color: var(--booking-active-text);
+  box-shadow: var(--booking-active-shadow);
+}
+
+.booking-picker {
+  margin-top: 8rpx;
+}
+
+.booking-submit-btn {
+  flex: 1;
+}

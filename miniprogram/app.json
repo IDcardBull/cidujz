@@ -1,0 +1,91 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/category/index",
+    "pages/mine/index",
+    "pages/mine/profile-edit",
+    "pages/mine/coupons",
+    "pages/mine/cards",
+    "pages/mine/reviews",
+    "pages/mine/help",
+    "pages/mine/about",
+    "pages/mine/agreement",
+    "pages/mine/favorites",
+    "pages/service/detail",
+    "pages/service/booking",
+    "pages/product/detail",
+    "pages/reviews/index",
+    "pages/cart/index",
+    "pages/recycle/create",
+    "pages/address/edit",
+    "pages/address/community",
+    "pages/order/list",
+    "pages/order/service-detail",
+    "pages/order/product-detail",
+    "pages/order/recycle-detail",
+    "pages/order/review",
+    "pages/order/after-sale",
+    "pages/admin/index",
+    "pages/admin/order-list",
+    "pages/admin/order-detail",
+    "pages/admin/service-manage",
+    "pages/admin/service-create",
+    "pages/admin/service-edit",
+    "pages/admin/service-detail-view",
+    "pages/admin/product-manage",
+    "pages/admin/product-create",
+    "pages/admin/product-edit",
+    "pages/admin/activity-manage",
+    "pages/admin/settings",
+    "pages/admin/community-manage",
+    "pages/admin/community-edit",
+    "pages/example/index"
+  ],
+  "window": {
+    "backgroundColor": "#f4f7f5",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#f4f7f5",
+    "navigationBarTitleText": "瓷都家政",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#6b7d75",
+    "selectedColor": "#1f6b5c",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/icons/home.png",
+        "selectedIconPath": "images/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/category/index",
+        "text": "分类",
+        "iconPath": "images/icons/business.png",
+        "selectedIconPath": "images/icons/business-active.png"
+      },
+      {
+        "pagePath": "pages/order/list",
+        "text": "订单",
+        "iconPath": "images/icons/goods.png",
+        "selectedIconPath": "images/icons/goods-active.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "images/icons/usercenter.png",
+        "selectedIconPath": "images/icons/usercenter-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于自动获取您的位置，便于展示所在城市和服务范围"
+    }
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

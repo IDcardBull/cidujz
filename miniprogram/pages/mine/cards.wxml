@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="section-card">
+      <view class="card-title">我的套餐卡</view>
+      <view class="subtext" style="margin-top:8rpx;">家政小程序常见的月卡、次卡、家庭包月都适合放在这里展示。</view>
+    </view>
+
+    <view class="membership-card {{item.accent ? 'membership-card--green' : ''}}" wx:for="{{cards}}" wx:key="id">
+      <view class="section-title" style="margin-bottom:10rpx;">
+        <view class="card-title" style="color:{{item.accent ? '#fff' : ''}};">{{item.title}}</view>
+        <view class="status-pill" style="background:{{item.accent ? 'rgba(255,255,255,0.18)' : ''}};color:{{item.accent ? '#fff' : ''}};">{{item.statusText}}</view>
+      </view>
+      <view class="subtext" style="color:{{item.accent ? 'rgba(255,255,255,0.84)' : ''}};">{{item.desc}}</view>
+      <view class="membership-card__footer">
+        <view>
+          <view class="membership-card__value" style="color:{{item.accent ? '#fff' : 'var(--primary-deep)'}};">{{item.remainText}}</view>
+          <view class="meta-text" style="color:{{item.accent ? 'rgba(255,255,255,0.74)' : ''}};margin-top:8rpx;">{{item.expireText}}</view>
+        </view>
+        <view class="secondary-btn" style="background:{{item.accent ? 'rgba(255,255,255,0.16)' : ''}};color:{{item.accent ? '#fff' : ''}};">{{item.actionText}}</view>
+      </view>
+    </view>
+  </view>
+</view>

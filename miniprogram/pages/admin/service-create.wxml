@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="section-card">
+      <view class="card-title">上架新服务</view>
+      <view class="subtext" style="margin-top:8rpx;">管理员可在这里新增家政服务项目并决定是否立即上架展示。</view>
+      <view class="form-item"><view class="form-label">服务名称</view><input class="form-input" value="{{form.title}}" data-field="title" placeholder="请输入服务名称" bindinput="handleInput" /></view>
+      <view class="form-item"><view class="form-label">服务分类</view><picker mode="selector" range="{{categoryOptions}}" value="{{categoryIndex}}" bindchange="handleCategoryChange"><view class="picker-field">{{form.category}}</view></picker></view>
+      <view class="form-item"><view class="form-label">基础价格</view><input class="form-input" value="{{form.priceText}}" data-field="priceText" placeholder="例如：¥0 起" bindinput="handleInput" /></view>
+      <view class="form-item"><view class="form-label">服务标签</view><picker mode="selector" range="{{tagOptions}}" value="{{tagIndex}}" bindchange="handleTagChange"><view class="picker-field">{{form.tag}}</view></picker></view>
+      <view class="form-item">
+        <view class="form-label">服务规格管理</view>
+        <view class="form-value">可配置预约页支持的服务规格，用户单选。</view>
+        <view wx:for="{{form.specOptions}}" wx:key="id" class="section-card" style="padding:20rpx;margin-top:16rpx;background:#f7faf8;">
+          <input class="form-input" value="{{item.label}}" data-index="{{index}}" data-field="label" placeholder="规格名称，如2小时" bindinput="handleSpecInput" />
+          <input class="form-input" style="margin-top:16rpx;" value="{{item.price}}" data-index="{{index}}" data-field="price" placeholder="规格价格，如99" bindinput="handleSpecInput" />
+          <view class="warn-btn" style="margin-top:16rpx;" data-index="{{index}}" bindtap="removeSpecOption">删除该规格</view>
+        </view>
+        <view class="secondary-btn" style="margin-top:16rpx;" bindtap="addSpecOption">新增服务规格</view>
+      </view>
+      <view class="form-item">
+        <view class="form-label">附加服务管理</view>
+        <view class="form-value">可配置预约页支持的附加服务，用户可多选。</view>
+        <view wx:for="{{form.addonOptions}}" wx:key="id" class="section-card" style="padding:20rpx;margin-top:16rpx;background:#f7faf8;">
+          <input class="form-input" value="{{item.label}}" data-index="{{index}}" data-field="label" placeholder="附加服务名称，如擦玻璃" bindinput="handleAddonInput" />
+          <input class="form-input" style="margin-top:16rpx;" value="{{item.price}}" data-index="{{index}}" data-field="price" placeholder="附加价格，如30" bindinput="handleAddonInput" />
+          <view class="warn-btn" style="margin-top:16rpx;" data-index="{{index}}" bindtap="removeAddonOption">删除该附加项</view>
+        </view>
+        <view class="secondary-btn" style="margin-top:16rpx;" bindtap="addAddonOption">新增附加服务</view>
+      </view>
+      <view class="form-item"><view class="form-label">服务说明</view><textarea class="form-textarea" value="{{form.desc}}" data-field="desc" placeholder="填写服务内容、上门范围、时长说明" maxlength="60" bindinput="handleInput"></textarea><view class="form-counter">{{form.desc.length}} / 60</view></view>
+      <view class="form-item"><view class="form-label">上传服务图片</view><view class="form-value">支持从相册或拍照选择图片，上传后会保存到云存储。</view><view class="upload-grid"><view class="upload-card upload-card--filled" wx:for="{{form.galleryImages}}" wx:key="*this" data-url="{{item}}" bindtap="previewServiceImage"><image class="upload-card__media" src="{{item}}" mode="aspectFill"></image><view class="upload-card__badge">图片{{index + 1}}</view><view class="upload-card__delete" data-index="{{index}}" catchtap="removeServiceImage">删除</view></view><view class="upload-card" wx:if="{{form.galleryImages.length < 9}}" bindtap="chooseServiceImages"><view class="upload-card__plus">+</view><view class="upload-card__text">{{uploadingImages ? '上传中...' : '新增图片'}}</view></view></view></view>
+      <view class="form-item"><view class="form-label">上传服务视频</view><view class="form-value">支持上传服务演示或案例视频，单次选择 1 个。</view><view class="upload-grid upload-grid--wide"><view class="upload-card upload-card--video upload-card--filled" wx:for="{{form.videos}}" wx:key="*this"><video class="upload-card__media" src="{{item}}" objectFit="cover" controls="false" show-center-play-btn="true"></video><view class="upload-card__badge">视频{{index + 1}}</view><view class="upload-card__delete" data-index="{{index}}" catchtap="removeServiceVideo">删除</view></view><view class="upload-card upload-card--video" bindtap="chooseServiceVideo"><view class="upload-card__plus">+</view><view class="upload-card__text">{{uploadingVideo ? '上传中...' : '新增视频'}}</view></view></view></view>
+      <view class="form-item"><view class="form-label">服务亮点</view><input class="form-input" value="{{form.metaText}}" data-field="metaText" placeholder="例如：支持预约" bindinput="handleInput" /></view>
+      <view class="form-item"><view class="form-label">首页展示</view><view class="form-switch-row"><view class="form-value">{{form.showOnHome ? '上架后可在首页推荐位展示' : '上架后暂不在首页展示'}}</view><switch checked="{{form.showOnHome}}" color="#1f6b5c" bindchange="handleSwitchChange" /></view></view>
+    </view>
+    <view class="bottom-bar"><view class="secondary-btn" data-mode="draft" bindtap="createService">保存草稿</view><view class="primary-btn" data-mode="publish" bindtap="createService">立即上架</view></view>
+  </view>
+</view>

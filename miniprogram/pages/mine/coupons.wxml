@@ -1,0 +1,22 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="section-card">
+      <view class="card-title">我的优惠券</view>
+      <view class="subtext" style="margin-top:8rpx;">常见家政小程序会把优惠券分成可用、即将到期、已使用三类。</view>
+      <view class="chip-row" style="margin-top:20rpx;">
+        <view class="status-pill">可使用</view>
+        <view class="chip">即将到期</view>
+        <view class="chip">已使用</view>
+      </view>
+    </view>
+
+    <view class="coupon-card {{item.accent ? 'coupon-card--accent' : ''}}" wx:for="{{coupons}}" wx:key="id">
+      <view>
+        <view class="card-title" style="color:{{item.accent ? '#fff' : ''}};">{{item.title}}</view>
+        <view class="subtext" style="color:{{item.accent ? 'rgba(255,255,255,0.82)' : ''}};margin-top:8rpx;">{{item.desc}}</view>
+      </view>
+      <view class="coupon-card__price">{{item.amountText}}</view>
+      <view class="coupon-card__meta">{{item.expireText}}</view>
+    </view>
+  </view>
+</view>

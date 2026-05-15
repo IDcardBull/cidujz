@@ -1,0 +1,80 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="section-card">
+      <view class="section-title">
+        <view>
+          <view class="card-title">首页 Banner 管理</view>
+          <view class="meta-text" style="margin-top:8rpx;">现在支持直接新建 Banner。每项默认只展示摘要，点展开后再编辑，页面会短很多。</view>
+        </view>
+        <view class="primary-btn admin-top-btn" bindtap="handleCreateActivity">新建 Banner</view>
+      </view>
+      <view class="chip-row" style="margin-top:20rpx;">
+        <view class="status-pill">当前共 {{activities.length}} 个</view>
+        <view class="chip">服务导流</view>
+        <view class="chip">商城导流</view>
+        <view class="chip">折叠编辑</view>
+      </view>
+    </view>
+
+    <view class="admin-manage-card" wx:for="{{activities}}" wx:key="id">
+      <view class="section-title" style="margin-bottom:12rpx;">
+        <view>
+          <view class="card-title">{{item.bannerTitle}}</view>
+          <view class="meta-text" style="margin-top:8rpx;">{{item.bannerLabel}} · {{item.targetTypeLabel}}{{item.bannerTargetValue ? ' · ' + item.bannerTargetValue : ''}}</view>
+        </view>
+        <view class="status-pill" wx:if="{{item.status === 'active'}}">进行中</view>
+        <view class="warn-btn" wx:elif="{{item.status === 'pending'}}" style="width:150rpx;height:64rpx;">待开始</view>
+        <view class="chip" wx:else>已结束</view>
+      </view>
+
+      <view class="kv"><view class="kv__key">主题风格</view><view class="kv__value">{{item.themeLabel}}</view></view>
+      <view class="kv"><view class="kv__key">跳转类型</view><view class="kv__value">{{item.targetTypeLabel}}</view></view>
+      <view class="kv" wx:if="{{item.showTargetValue}}"><view class="kv__key">跳转目标</view><view class="kv__value">{{item.bannerTargetValue}}</view></view>
+      <view class="notice" style="margin-top:16rpx;">{{item.bannerDesc}}</view>
+
+      <view class="order-action-row" style="margin-top:18rpx;">
+        <view class="secondary-btn" data-id="{{item.id}}" bindtap="handleToggleExpand">{{item.isExpanded ? '收起编辑' : '展开编辑'}}</view>
+        <view class="warn-btn" data-id="{{item.id}}" bindtap="handleToggleStatus">{{item.status === 'active' ? '停用' : '启用'}}</view>
+      </view>
+
+      <view class="section-card" wx:if="{{item.isExpanded}}" style="margin-top:18rpx;padding:22rpx;background:#f7faf8;">
+        <view class="card-title" style="font-size:28rpx;">编辑 Banner</view>
+
+        <view class="form-item">
+          <view class="form-label">管理标题</view>
+          <input class="form-input" value="{{item.title}}" data-id="{{item.id}}" data-field="title" bindinput="handleBannerInput" placeholder="例如：五一首页推荐" />
+        </view>
+        <view class="form-item">
+          <view class="form-label">Banner 标签</view>
+          <input class="form-input" value="{{item.bannerLabel}}" data-id="{{item.id}}" data-field="bannerLabel" bindinput="handleBannerInput" placeholder="例如：热门推荐" />
+        </view>
+        <view class="form-item">
+          <view class="form-label">Banner 标题</view>
+          <input class="form-input" value="{{item.bannerTitle}}" data-id="{{item.id}}" data-field="bannerTitle" bindinput="handleBannerInput" placeholder="请输入首页 Banner 标题" />
+        </view>
+        <view class="form-item">
+          <view class="form-label">Banner 描述</view>
+          <textarea class="form-textarea" value="{{item.bannerDesc}}" data-id="{{item.id}}" data-field="bannerDesc" bindinput="handleBannerInput" maxlength="80" placeholder="请输入首页 Banner 描述"></textarea>
+        </view>
+        <view class="form-item">
+          <view class="form-label">Banner 主题</view>
+          <picker mode="selector" range="{{bannerThemeOptions}}" value="{{item.bannerThemeIndex}}" data-id="{{item.id}}" bindchange="handleBannerThemeChange">
+            <view class="picker-field">{{item.themeLabel}}</view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <view class="form-label">跳转类型</view>
+          <picker mode="selector" range="{{bannerTargetTypeOptions}}" range-key="label" value="{{item.bannerTargetTypeIndex}}" data-id="{{item.id}}" bindchange="handleBannerTargetTypeChange">
+            <view class="picker-field">{{item.targetTypeLabel}}</view>
+          </picker>
+        </view>
+        <view class="form-item" wx:if="{{item.showTargetValue}}">
+          <view class="form-label">跳转目标</view>
+          <picker mode="selector" range="{{item.targetValueOptions}}" value="{{item.bannerTargetValueIndex}}" data-id="{{item.id}}" bindchange="handleBannerTargetValueChange">
+            <view class="picker-field">{{item.bannerTargetValue || '请选择'}}</view>
+          </picker>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

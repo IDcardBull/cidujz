@@ -1,0 +1,74 @@
+<view class="container order-page">
+  <view class="page-stack">
+    <view class="order-summary-card">
+      <view>
+        <view class="section-title__text" style="color:#fff;">我的订单</view>
+        <view class="subtext" style="color:rgba(255,255,255,0.82);margin-top:8rpx;">随时查看预约进度、配送状态和历史服务</view>
+      </view>
+      <view class="order-overview-grid" style="margin-top:26rpx;">
+        <view class="order-overview-item"><view class="order-overview-item__num">{{summary.pendingService}}</view><view class="order-overview-item__label">待服务</view></view>
+        <view class="order-overview-item"><view class="order-overview-item__num">{{summary.inProgress}}</view><view class="order-overview-item__label">进行中</view></view>
+        <view class="order-overview-item"><view class="order-overview-item__num">{{summary.waitingReview}}</view><view class="order-overview-item__label">待评价</view></view>
+        <view class="order-overview-item"><view class="order-overview-item__num">{{summary.afterSale}}</view><view class="order-overview-item__label">售后中</view></view>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <scroll-view class="order-filter-scroll" scroll-x="true" enable-flex="true">
+        <view class="order-filter-row">
+          <view
+            wx:for="{{typeOptions}}"
+            wx:key="id"
+            class="order-filter-chip {{activeType === item.id ? 'order-filter-chip--active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="handleTypeTap"
+          >{{item.label}}</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="section-card">
+      <scroll-view class="order-filter-scroll" scroll-x="true" enable-flex="true">
+        <view class="order-filter-row">
+          <view
+            wx:for="{{filterOptions}}"
+            wx:key="id"
+            class="order-filter-chip {{activeFilter === item.id ? 'order-filter-chip--active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="handleFilterTap"
+          >{{item.label}}</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title">
+        <view class="section-title__text">全部订单</view>
+        <view class="section-title__link">按最新下单时间排序</view>
+      </view>
+
+      <view wx:for="{{filteredOrders}}" wx:key="id" class="order-service-card" bindtap="goToOrderDetail" data-id="{{item.id}}" data-type="{{item.type}}" style="margin-top:22rpx;">
+        <view class="order-service-card__head">
+          <view>
+            <view class="card-title">{{item.title}}</view>
+            <view class="meta-text" style="margin-top:8rpx;">订单号：{{item.id}}</view>
+          </view>
+          <view class="status-pill">{{item.statusLabel}}</view>
+        </view>
+        <view class="order-service-card__info" style="margin-top:20rpx;">
+          <view class="kv"><view class="kv__key">订单类型</view><view class="kv__value">{{item.typeLabel}}</view></view>
+          <view class="kv"><view class="kv__key">预约/配送</view><view class="kv__value">{{item.scheduleText}}</view></view>
+          <view class="kv"><view class="kv__key">服务地址</view><view class="kv__value">{{item.addressText}}</view></view>
+          <view class="kv"><view class="kv__key">订单进度</view><view class="kv__value">{{item.progressLabel}}</view></view>
+          <view class="kv"><view class="kv__key">派单状态</view><view class="kv__value" style="color:{{item.dispatchStatusTone === 'success' ? '#1f6b5c' : item.dispatchStatusTone === 'danger' ? '#d95d39' : '#6b7280'}};">{{item.dispatchStatusLabel}}</view></view>
+          <view class="kv"><view class="kv__key">评价状态</view><view class="kv__value">{{item.reviewStatusLabel}}</view></view>
+          <view class="kv"><view class="kv__key">售后状态</view><view class="kv__value">{{item.afterSaleStatusLabel}}</view></view>
+          <view class="kv"><view class="kv__key">实付金额</view><view class="kv__value">{{item.amountText}}</view></view>
+          <view class="kv" wx:if="{{item.cancelReason}}"><view class="kv__key">取消原因</view><view class="kv__value">{{item.cancelReason}}</view></view>
+        </view>
+      </view>
+
+      <view class="empty-hint" wx:if="{{!filteredOrders.length}}">当前筛选条件下暂无订单。</view>
+    </view>
+  </view>
+</view>

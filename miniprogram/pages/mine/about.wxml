@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="hero-card">
+      <view class="card-title" style="color:#fff;font-size:40rpx;">{{companyName}}</view>
+      <view class="subtext" style="color:rgba(255,255,255,0.82);margin-top:10rpx;">景德镇本地生活服务小程序</view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">平台介绍</view></view>
+      <view wx:for="{{introList}}" wx:key="*this" class="list-item" style="display:block;">
+        <view class="meta-text" style="line-height:1.9;">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">当前服务内容</view></view>
+      <view class="chip-row">
+        <view wx:for="{{serviceList}}" wx:key="*this" class="status-pill">{{item}}</view>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">联系与说明</view></view>
+      <view wx:for="{{contactList}}" wx:key="label" class="kv">
+        <view class="kv__key">{{item.label}}</view>
+        <view class="kv__value">{{item.value}}</view>
+      </view>
+    </view>
+  </view>
+</view>

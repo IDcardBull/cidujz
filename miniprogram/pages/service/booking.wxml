@@ -1,0 +1,92 @@
+<view class="container">
+  <view class="page-stack" wx:if="{{service}}">
+    <view class="section-card">
+      <view class="card-title">服务：{{service.title}}</view>
+      <view class="subtext" style="margin-top:8rpx;">请完成必填项后再提交预约，附加服务可不选</view>
+
+      <view class="form-item">
+        <view class="form-label">服务规格（必选）</view>
+        <view class="chip-row">
+          <view
+            wx:for="{{specOptions}}"
+            wx:key="id"
+            class="booking-chip {{selectedSpecId === item.id ? 'booking-chip--active' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="selectSpec"
+          >{{item.label}} · ¥{{item.price}}</view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">附加服务（可选）</view>
+        <view
+          wx:for="{{addonOptions}}"
+          wx:key="id"
+          class="booking-chip booking-chip--addon {{item.selected ? 'booking-chip--active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="toggleAddon"
+        >{{item.label}} <text wx:if="{{item.price}}">+{{item.price}}</text></view>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">预约日期（必选）</view>
+        <picker mode="selector" range="{{dateOptions}}" value="{{selectedDateIndex}}" bindchange="handleDateChange">
+          <view class="picker-field booking-picker">{{selectedDate || '请选择预约日期'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">预约时段（必选）</view>
+        <view class="chip-row">
+          <view
+            wx:for="{{timeOptions}}"
+            wx:key="*this"
+            class="booking-chip {{selectedTime === item ? 'booking-chip--active' : ''}}"
+            data-value="{{item}}"
+            bindtap="selectTime"
+          >{{item}}</view>
+        </view>
+      </view>
+
+      <view class="form-item" bindtap="goToAddressEdit">
+        <view class="form-label">服务地址（必填）</view>
+        <view class="form-value" wx:if="{{address}}">{{address.city}} {{address.community}} {{address.building}}</view>
+        <view class="meta-text" wx:if="{{address}}" style="margin-top:8rpx;">{{address.detail || address.area}}</view>
+        <view class="meta-text" wx:if="{{address && address.locationAddress}}" style="margin-top:8rpx;">地图定位：{{address.locationAddress}}</view>
+        <view class="meta-text" wx:if="{{address}}" style="margin-top:8rpx;color:{{address.serviceable ? '#1f6b5c' : '#d95d39'}};">{{address.serviceable ? '该小区在服务范围内' : '该小区暂未开通服务'}}</view>
+        <view class="form-value" wx:else>请先选择小区并补充楼栋 / 单元 / 门牌号 ></view>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">联系人（必填）</view>
+        <view class="form-value">{{address && address.contactName ? address.contactName : '请先到地址管理中补充联系人'}}</view>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">联系电话（必填）</view>
+        <view class="form-value">{{address && address.phone ? address.phone : '请先到地址管理中补充手机号'}}</view>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">备注</view>
+        <textarea class="form-textarea" placeholder="例如家中有宠物、门禁提醒等" value="{{remark}}" bindinput="handleRemarkInput"></textarea>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">费用明细</view></view>
+      <view class="kv"><view class="kv__key">服务费</view><view class="kv__value">¥{{specPrice}}</view></view>
+      <view class="kv"><view class="kv__key">当前规格</view><view class="kv__value">{{selectedSpecLabel}}</view></view>
+      <view class="kv"><view class="kv__key">附加服务</view><view class="kv__value">{{addonSummary}}</view></view>
+      <view class="kv"><view class="kv__key">应付金额</view><view class="kv__value">¥{{totalAmount}}</view></view>
+    </view>
+
+    <view class="notice">下单前必须选好规格、日期、时段和真实服务地址，系统会自动校验服务范围。</view>
+
+    <view class="bottom-bar">
+      <view class="secondary-btn" bindtap="goBack">返回修改</view>
+      <button class="primary-btn booking-submit-btn" bindtap="submitOrder" loading="{{paying}}" disabled="{{paying}}">{{paying ? '支付中...' : '立即预约并支付'}}</button>
+    </view>
+  </view>
+  <view class="empty-hint" wx:else>暂无服务数据。</view>
+</view>

@@ -1,0 +1,22 @@
+page {}
+
+.admin-user-list {
+  margin-top: 20rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.admin-user-card {
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: #f7faf8;
+  border: 1rpx solid #e3ece7;
+}
+
+.admin-user-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20rpx;
+}

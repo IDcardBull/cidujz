@@ -1,0 +1,100 @@
+<view class="container category-page">
+  <view class="category-layout" wx:if="{{categories.length}}">
+    <scroll-view class="category-sidebar" scroll-y="true" enable-flex="true">
+      <view
+        wx:for="{{categories}}"
+        wx:key="name"
+        class="category-sidebar__item {{activeIndex === index ? 'category-sidebar__item--active' : ''}}"
+        data-index="{{index}}"
+        bindtap="setActiveCategory"
+      >
+        <view class="category-sidebar__marker"></view>
+        <view class="category-sidebar__main">
+          <view class="category-sidebar__name">{{item.name}}</view>
+          <view class="category-sidebar__desc">{{item.desc}}</view>
+        </view>
+        <view class="category-sidebar__count">{{item.countText}}</view>
+      </view>
+    </scroll-view>
+
+    <scroll-view class="category-content" scroll-y="true">
+      <view class="category-panel">
+        <view class="category-panel__head">
+          <view>
+            <view class="section-title__text">{{categories[activeIndex].name}}</view>
+            <view class="subtext category-panel__subtext">根据后台服务类型和商品数据自动展示</view>
+          </view>
+          <view class="category-panel__badge">{{categories[activeIndex].desc}}</view>
+        </view>
+
+        <view class="section-card" wx:if="{{categories[activeIndex].name === '特价家电'}}" style="padding:22rpx;">
+          <view class="form-label">商品分类</view>
+          <scroll-view scroll-x="true" enable-flex="true" class="order-filter-scroll" style="margin-top:14rpx;">
+            <view class="order-filter-row">
+              <view
+                wx:for="{{productCategoryOptions}}"
+                wx:key="*this"
+                class="order-filter-chip {{selectedProductCategory === item ? 'order-filter-chip--active' : ''}}"
+                data-value="{{item}}"
+                bindtap="handleProductCategoryFilter"
+              >{{item}}</view>
+            </view>
+          </scroll-view>
+
+          <view class="form-label" style="margin-top:18rpx;">商品标签</view>
+          <scroll-view scroll-x="true" enable-flex="true" class="order-filter-scroll" style="margin-top:14rpx;">
+            <view class="order-filter-row">
+              <view
+                wx:for="{{productTagOptions}}"
+                wx:key="*this"
+                class="order-filter-chip {{selectedProductTag === item ? 'order-filter-chip--active' : ''}}"
+                data-value="{{item}}"
+                bindtap="handleProductTagFilter"
+              >{{item}}</view>
+            </view>
+          </scroll-view>
+        </view>
+
+        <view class="side-list" wx:if="{{categories[activeIndex].items.length}}">
+          <view
+            wx:for="{{categories[activeIndex].items}}"
+            wx:key="id"
+            class="visual-card category-card"
+            data-type="{{item.type}}"
+            data-id="{{item.id}}"
+            bindtap="handleItemTap"
+          >
+            <block wx:if="{{item.image}}">
+              <image class="visual-card__image visual-card__photo category-card__image" src="{{item.image}}" mode="aspectFill"></image>
+            </block>
+            <block wx:else>
+              <view class="visual-card__image visual-card__image--goods category-card__image"></view>
+            </block>
+            <view class="visual-card__body category-card__body">
+              <view>
+                <view class="category-card__title-row">
+                  <view class="card-title">{{item.title}}</view>
+                  <view class="category-card__tag" wx:if="{{item.itemTag}}">{{item.itemTag}}</view>
+                </view>
+                <view class="visual-card__desc">{{item.desc}}</view>
+                <view class="meta-text category-card__summary" wx:if="{{item.summary}}">{{item.summary}}</view>
+              </view>
+              <view class="visual-card__footer category-card__footer">
+                <view class="visual-card__meta">
+                  <view class="price-inline">{{item.price}}</view>
+                  <view class="meta-text category-card__original" wx:if="{{item.originalPrice}}">{{item.originalPrice}}</view>
+                  <view class="meta-text">点击查看详情</view>
+                </view>
+                <view class="status-pill">进入</view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <view class="empty-hint" wx:else>当前筛选条件下暂无商品，请切换分类或标签试试。</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="empty-hint" wx:else>暂无可展示的分类数据，请先去服务管理或商品管理中上架内容。</view>
+</view>

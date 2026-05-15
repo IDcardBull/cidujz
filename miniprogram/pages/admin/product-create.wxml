@@ -1,0 +1,94 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="section-card">
+      <view class="card-title">上架新商品</view>
+      <view class="subtext" style="margin-top:8rpx;">管理员可新增特价家电、库存机、样机等商品，并配置标签与首页展示位置。</view>
+
+      <view class="form-item">
+        <view class="form-label">商品名称</view>
+        <input class="form-input" value="{{form.title}}" data-field="title" placeholder="请输入商品名称" bindinput="handleInput" />
+      </view>
+      <view class="form-item">
+        <view class="form-label">商品分类（二级）</view>
+        <picker mode="selector" range="{{categoryOptions}}" value="{{categoryIndex}}" bindchange="handleCategoryChange">
+          <view class="picker-field">{{form.category}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <view class="form-label">商品标签（三级）</view>
+        <picker mode="selector" range="{{tagOptions}}" value="{{tagIndex}}" bindchange="handleTagChange">
+          <view class="picker-field">{{form.tag}}</view>
+        </picker>
+        <view class="chip-row" style="margin-top:18rpx;">
+          <view class="tag">{{form.tag}}</view>
+        </view>
+      </view>
+      <view class="form-item">
+        <view class="form-label">特价</view>
+        <input class="form-input" value="{{form.price}}" data-field="price" placeholder="例如：¥1999" bindinput="handleInput" />
+      </view>
+      <view class="form-item">
+        <view class="form-label">原价</view>
+        <input class="form-input" value="{{form.originalPrice}}" data-field="originalPrice" placeholder="例如：¥2999" bindinput="handleInput" />
+      </view>
+      <view class="form-item">
+        <view class="form-label">库存数量</view>
+        <input class="form-input" value="{{form.inventoryText}}" data-field="inventoryText" placeholder="请输入库存数量" bindinput="handleInput" />
+      </view>
+      <view class="form-item">
+        <view class="form-label">商品图片管理</view>
+        <view class="form-value">支持从相册或拍照上传商品图片，首张自动作为封面图。</view>
+        <view class="upload-grid">
+          <view class="upload-card upload-card--filled upload-card--goods" wx:for="{{form.galleryImages}}" wx:key="*this" data-url="{{item}}" bindtap="previewProductImage">
+            <image class="upload-card__media" src="{{item}}" mode="aspectFill"></image>
+            <view class="upload-card__badge">图片{{index + 1}}</view>
+            <view class="upload-card__delete" data-index="{{index}}" catchtap="removeProductImage">删除</view>
+          </view>
+          <view class="upload-card" wx:if="{{form.galleryImages.length < 9}}" bindtap="chooseProductImages">
+            <view class="upload-card__plus">+</view>
+            <view class="upload-card__text">{{uploadingImages ? '上传中...' : '新增图片'}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="form-item">
+        <view class="form-label">商品视频管理</view>
+        <view class="form-value">支持上传商品演示视频。</view>
+        <view class="upload-grid upload-grid--wide">
+          <view class="upload-card upload-card--video upload-card--filled upload-card--goods-video" wx:for="{{form.videos}}" wx:key="*this">
+            <video class="upload-card__media" src="{{item}}" objectFit="cover" controls="false" show-center-play-btn="true"></video>
+            <view class="upload-card__badge">视频{{index + 1}}</view>
+            <view class="upload-card__delete" data-index="{{index}}" catchtap="removeProductVideo">删除</view>
+          </view>
+          <view class="upload-card upload-card--video" bindtap="chooseProductVideo">
+            <view class="upload-card__plus">+</view>
+            <view class="upload-card__text">{{uploadingVideo ? '上传中...' : '新增视频'}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="form-item">
+        <view class="form-label">商品参数</view>
+        <textarea class="form-textarea" value="{{form.paramsText}}" data-field="paramsText" maxlength="120" placeholder="例如：双开门 / 450L / 一级能效 / 风冷无霜" bindinput="handleInput"></textarea>
+      </view>
+      <view class="form-item">
+        <view class="form-label">保修说明</view>
+        <textarea class="form-textarea" value="{{form.warrantyText}}" data-field="warrantyText" maxlength="120" placeholder="例如：整机保修 90 天，核心部件保修 180 天" bindinput="handleInput"></textarea>
+      </view>
+      <view class="form-item">
+        <view class="form-label">配送范围</view>
+        <textarea class="form-textarea" value="{{form.deliveryRangeText}}" data-field="deliveryRangeText" maxlength="120" placeholder="例如：珠山区 / 昌江区主城区配送，郊区需提前沟通" bindinput="handleInput"></textarea>
+      </view>
+      <view class="form-item">
+        <view class="form-label">首页展示</view>
+        <view class="form-switch-row">
+          <view class="form-value">{{form.showOnHome ? '支持同步到首页特价商城' : '上架后暂不在首页展示'}}</view>
+          <switch checked="{{form.showOnHome}}" color="#1f6b5c" bindchange="handleSwitchChange" />
+        </view>
+      </view>
+    </view>
+
+    <view class="bottom-bar">
+      <view class="secondary-btn" data-mode="draft" bindtap="createProduct">保存草稿</view>
+      <view class="primary-btn" data-mode="publish" bindtap="createProduct">立即上架</view>
+    </view>
+  </view>
+</view>

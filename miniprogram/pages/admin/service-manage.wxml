@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="section-card">
+      <view class="section-title">
+        <view>
+          <view class="card-title">服务管理</view>
+        </view>
+        <view class="primary-btn admin-top-btn" bindtap="goToCreateService">上架新服务</view>
+      </view>
+      <view class="chip-row" style="margin-top:20rpx;">
+        <view class="status-pill">全部项目</view>
+        <view class="chip">已上架</view>
+        <view class="chip">待调整</view>
+        <view class="chip">已下架</view>
+      </view>
+    </view>
+
+    <view class="admin-manage-card" wx:for="{{services}}" wx:key="id">
+      <view class="section-title" style="margin-bottom:12rpx;">
+        <view>
+          <view class="card-title">{{item.title}}</view>
+          <view class="meta-text" style="margin-top:8rpx;">{{item.summary}}</view>
+        </view>
+        <view class="status-pill" wx:if="{{item.status === 'active'}}">已上架</view>
+        <view class="chip" wx:else>已下架</view>
+      </view>
+      <view class="kv"><view class="kv__key">服务价格</view><view class="kv__value">{{item.priceText}}</view></view>
+      <view class="kv"><view class="kv__key">服务说明</view><view class="kv__value">{{item.desc}}</view></view>
+      <view class="kv"><view class="kv__key">图片素材</view><view class="kv__value">{{item.imageCount}} 张图片</view></view>
+      <view class="kv"><view class="kv__key">视频素材</view><view class="kv__value">{{item.videoCount}} 个演示视频</view></view>
+      <view class="kv"><view class="kv__key">首页展示</view><view class="kv__value">{{item.showOnHome ? '首页展示中' : '未在首页展示'}}</view></view>
+      <view class="order-action-row">
+        <view class="secondary-btn" data-id="{{item.id}}" bindtap="goToServiceEdit">编辑服务</view>
+        <view class="warn-btn" data-id="{{item.id}}" bindtap="handleToggleStatus">{{item.status === 'active' ? '下架服务' : '重新上架'}}</view>
+      </view>
+    </view>
+  </view>
+</view>

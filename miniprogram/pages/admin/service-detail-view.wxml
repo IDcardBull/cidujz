@@ -1,0 +1,37 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="section-card">
+      <view class="section-title">
+        <view>
+          <view class="card-title">服务详情预览</view>
+        </view>
+        <view class="status-pill">已上架</view>
+      </view>
+      <view class="visual-card">
+        <image class="visual-card__image visual-card__photo" src="../../images/default-goods-image.png" mode="aspectFill"></image>
+        <view class="visual-card__body">
+          <view>
+            <view class="card-title">日常保洁</view>
+            <view class="visual-card__desc">适合平时家里打扫、出租屋整理、老人家庭日常清洁。</view>
+          </view>
+          <view class="visual-card__footer">
+            <view class="visual-card__meta">
+              <view class="price-inline">¥99 起</view>
+              <view class="meta-text">2小时起约</view>
+            </view>
+            <view class="status-pill">首页展示中</view>
+          </view>
+        </view>
+      </view>
+      <view class="kv"><view class="kv__key">服务分类</view><view class="kv__value">家政保洁</view></view>
+      <view class="kv"><view class="kv__key">活动标签</view><view class="kv__value">新人立减 / 热销推荐</view></view>
+      <view class="kv"><view class="kv__key">上门范围</view><view class="kv__value">珠山区 / 昌江区</view></view>
+      <view class="kv"><view class="kv__key">详情说明</view><view class="kv__value">包含客厅、卧室、厨房、卫生间基础清洁</view></view>
+    </view>
+
+    <view class="bottom-bar">
+      <view class="secondary-btn">返回列表</view>
+      <view class="primary-btn">编辑内容</view>
+    </view>
+  </view>
+</view>

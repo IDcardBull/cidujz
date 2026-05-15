@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="section-card review-hero">
+      <view class="card-title">{{title}}</view>
+      <view class="subtext" style="margin-top:8rpx;">查看其他用户的真实评价与体验反馈。</view>
+      <view class="review-hero__stats">
+        <view class="review-hero__stat">
+          <view class="review-hero__value">{{summary.total}}</view>
+          <view class="review-hero__label">累计评价</view>
+        </view>
+        <view class="review-hero__stat">
+          <view class="review-hero__value">{{summary.averageText}}</view>
+          <view class="review-hero__label">平均评分</view>
+        </view>
+        <view class="review-hero__stat">
+          <view class="review-hero__value">{{summary.goodRateText}}</view>
+          <view class="review-hero__label">好评率</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="review-card" wx:for="{{reviews}}" wx:key="id">
+      <view class="review-card__head">
+        <view>
+          <view class="card-title">{{item.nickname}}</view>
+          <view class="meta-text" style="margin-top:8rpx;">{{item.dateText}}</view>
+        </view>
+        <view class="review-score">{{item.ratingText}}</view>
+      </view>
+      <view class="review-stars">
+        <text wx:for="{{item.stars}}" wx:key="id" class="review-star {{item.filled ? 'review-star--filled' : ''}}">★</text>
+      </view>
+      <view class="review-tags" wx:if="{{item.tags.length}}">
+        <view class="review-tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</view>
+      </view>
+      <view class="review-content">{{item.content}}</view>
+    </view>
+
+    <view class="section-card" wx:if="{{!reviews.length}}">
+      <view class="empty-hint">暂时还没有评价，欢迎成为第一位评价用户。</view>
+    </view>
+  </view>
+</view>

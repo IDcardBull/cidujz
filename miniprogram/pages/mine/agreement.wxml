@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="section-card">
+      <view class="card-title">服务协议与隐私政策</view>
+      <view class="subtext" style="margin-top:8rpx;">以下内容为当前小程序版本的基础规则说明，后续可根据正式业务方案继续完善。</view>
+    </view>
+
+    <view wx:for="{{sections}}" wx:key="title" class="section-card">
+      <view class="section-title"><view class="section-title__text">{{item.title}}</view></view>
+      <view wx:for="{{item.content}}" wx:key="*this" class="list-item" style="display:block;">
+        <view class="meta-text" style="line-height:1.9;">{{index + 1}}. {{item}}</view>
+      </view>
+    </view>
+  </view>
+</view>

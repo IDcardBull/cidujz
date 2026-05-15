@@ -1,0 +1,45 @@
+.community-manage__add-btn {
+  min-width: 200rpx;
+  padding: 0 28rpx;
+}
+
+.community-card {
+  padding: 24rpx 28rpx;
+}
+
+.community-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.community-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.community-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 20rpx;
+}
+
+.community-card__tag {
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: #eef6f3;
+  color: #1f6b5c;
+  font-size: 22rpx;
+}
+
+.community-card__actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.community-card__action {
+  flex: 1;
+}

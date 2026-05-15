@@ -1,0 +1,43 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="section-card">
+      <view class="section-title">
+        <view>
+          <view class="card-title">商品管理</view>
+        </view>
+        <view class="primary-btn admin-top-btn" bindtap="goToCreateProduct">上架新商品</view>
+      </view>
+      <view class="chip-row" style="margin-top:20rpx;">
+        <view class="status-pill">全部商品</view>
+        <view class="chip">在售</view>
+        <view class="chip">低库存</view>
+        <view class="chip">下架</view>
+      </view>
+    </view>
+
+    <view class="admin-manage-card" wx:for="{{products}}" wx:key="id">
+      <view class="section-title" style="margin-bottom:12rpx;">
+        <view>
+          <view class="card-title">{{item.title}}</view>
+          <view class="meta-text" style="margin-top:8rpx;">{{item.summary}}</view>
+        </view>
+        <view class="status-pill" wx:if="{{item.status === 'active'}}">在售</view>
+        <view class="chip" wx:else>已下架</view>
+      </view>
+      <view class="chip-row" style="margin-bottom:16rpx;">
+        <view class="tag" wx:for="{{item.tags}}" wx:for-item="tagItem" wx:key="*this">{{tagItem}}</view>
+      </view>
+      <view class="kv"><view class="kv__key">销售价格</view><view class="kv__value">{{item.price}}</view></view>
+      <view class="kv"><view class="kv__key">原价参考</view><view class="kv__value">{{item.originalPrice}}</view></view>
+      <view class="kv"><view class="kv__key">库存数量</view><view class="kv__value">{{item.inventoryText}}</view></view>
+      <view class="kv"><view class="kv__key">图片素材</view><view class="kv__value">{{item.imageCount}} 张图片</view></view>
+      <view class="kv"><view class="kv__key">视频素材</view><view class="kv__value">{{item.videoCount}} 个视频</view></view>
+      <view class="kv"><view class="kv__key">配送说明</view><view class="kv__value">{{item.shippingText}}</view></view>
+      <view class="kv"><view class="kv__key">首页展示</view><view class="kv__value">{{item.showOnHome ? '商城首页展示中' : '暂不在首页展示'}}</view></view>
+      <view class="order-action-row">
+        <view class="secondary-btn" data-id="{{item.id}}" bindtap="goToProductEdit">编辑商品</view>
+        <view class="warn-btn" data-id="{{item.id}}" bindtap="handleToggleStatus">{{item.status === 'active' ? '下架商品' : '重新上架'}}</view>
+      </view>
+    </view>
+  </view>
+</view>

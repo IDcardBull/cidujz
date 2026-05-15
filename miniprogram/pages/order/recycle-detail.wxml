@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="page-stack" wx:if="{{order}}">
+    <view class="section-card">
+      <view class="section-title">
+        <view>
+          <view class="card-title">旧家电回收</view>
+          <view class="meta-text" style="margin-top:8rpx;">订单进度：{{progressText}}</view>
+        </view>
+        <view class="status-pill">回收订单</view>
+      </view>
+
+      <view class="progress-track">
+        <view class="progress-step {{item.state === 'done' ? 'progress-step--done' : item.state === 'current' ? 'progress-step--current' : ''}}" wx:for="{{progressSteps}}" wx:key="id">
+          <view class="progress-step__dot"></view>
+          <view class="progress-step__label">{{item.label}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="kv"><view class="kv__key">订单编号</view><view class="kv__value">{{order.id}}</view></view>
+      <view class="kv"><view class="kv__key">回收品类</view><view class="kv__value">{{order.recycleCategory || '未填写'}}</view></view>
+      <view class="kv"><view class="kv__key">设备品牌</view><view class="kv__value">{{order.recycleBrand || '未填写'}}</view></view>
+      <view class="kv"><view class="kv__key">使用年限</view><view class="kv__value">{{order.recycleYears || '未填写'}}</view></view>
+      <view class="kv"><view class="kv__key">设备情况</view><view class="kv__value">{{order.recycleCondition || '未填写'}}</view></view>
+      <view class="kv"><view class="kv__key">上门时间</view><view class="kv__value">{{order.scheduleText}}</view></view>
+      <view class="kv"><view class="kv__key">联系人</view><view class="kv__value">{{order.contactText}}</view></view>
+      <view class="kv"><view class="kv__key">完整地址</view><view class="kv__value">{{order.addressText}}</view></view>
+      <view class="kv"><view class="kv__key">地图定位</view><view class="kv__value">{{getMapLocationText(order)}}</view></view>
+      <view class="kv"><view class="kv__key">坐标信息</view><view class="kv__value">{{getCoordinateText(order)}}</view></view>
+      <view class="kv"><view class="kv__key">预估信息</view><view class="kv__value">{{order.amountText}}</view></view>
+      <view class="kv"><view class="kv__key">派单状态</view><view class="kv__value">{{order.dispatchMessage || '待派单给回收师傅'}}</view></view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">补充说明</view></view>
+      <view class="subtext">{{order.recycleDesc || order.remark || '暂无补充说明'}}</view>
+    </view>
+
+    <view class="bottom-bar">
+      <view class="secondary-btn" bindtap="handleContact">联系客服</view>
+      <view class="primary-btn">等待安排上门</view>
+    </view>
+  </view>
+  <view class="empty-hint" wx:else>暂无回收订单数据。</view>
+</view>

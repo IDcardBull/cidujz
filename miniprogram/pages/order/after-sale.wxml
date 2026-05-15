@@ -1,0 +1,42 @@
+<view class="container">
+  <view class="page-stack" wx:if="{{order}}">
+    <view class="section-card">
+      <view class="card-title">申请售后</view>
+      <view class="subtext" style="margin-top:8rpx;">如遇服务异常、时效问题或价格争议，可在这里提交售后申请。</view>
+    </view>
+
+    <view class="section-card">
+      <view class="kv"><view class="kv__key">订单编号</view><view class="kv__value">{{order.id}}</view></view>
+      <view class="kv"><view class="kv__key">服务时间</view><view class="kv__value">{{order.scheduleText}}</view></view>
+      <view class="kv"><view class="kv__key">服务地址</view><view class="kv__value">{{order.addressText}}</view></view>
+    </view>
+
+    <view class="section-card">
+      <view class="form-item">
+        <view class="form-label">售后类型</view>
+        <view class="chip-row">
+          <view
+            wx:for="{{typeOptions}}"
+            wx:key="*this"
+            class="booking-chip {{selectedType === item ? 'booking-chip--active' : ''}}"
+            data-value="{{item}}"
+            bindtap="selectType"
+          >{{item}}</view>
+        </view>
+      </view>
+      <view class="form-item">
+        <view class="form-label">问题描述</view>
+        <textarea class="form-textarea" placeholder="请详细描述你遇到的问题" value="{{reason}}" bindinput="handleReasonInput"></textarea>
+      </view>
+      <view class="form-item">
+        <view class="form-label">补充说明</view>
+        <textarea class="form-textarea" placeholder="可补充希望的处理方式、联系时间等" value="{{remark}}" bindinput="handleRemarkInput"></textarea>
+      </view>
+    </view>
+
+    <view class="bottom-bar">
+      <button class="warn-btn booking-submit-btn" bindtap="submitAfterSale" loading="{{submitting}}" disabled="{{submitting}}">{{submitting ? '提交中...' : '提交售后申请'}}</button>
+    </view>
+  </view>
+  <view class="empty-hint" wx:else>暂无可申请售后的订单。</view>
+</view>

@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="section-card">
+      <view class="card-title">{{communityId ? '编辑服务小区' : '新增服务小区'}}</view>
+      <view class="subtext" style="margin-top:8rpx;">只维护小区名称、地址、开通状态和支持业务，便于统一管理服务范围。</view>
+    </view>
+
+    <view class="section-card">
+      <view class="form-item">
+        <view class="form-label">小区名称</view>
+        <input class="form-input" placeholder="请输入小区名称" value="{{form.name}}" data-field="name" bindinput="handleInput" />
+      </view>
+      <view class="form-item">
+        <view class="form-label">小区地址</view>
+        <input class="form-input" placeholder="请输入小区地址或道路信息" value="{{form.area}}" data-field="area" bindinput="handleInput" />
+      </view>
+      <view class="form-item">
+        <view class="form-label">是否开通服务</view>
+        <switch checked="{{form.serviceable}}" bindchange="handleSwitch" color="#1f6b5c" />
+      </view>
+      <view class="form-item" wx:if="{{form.serviceable}}">
+        <view class="form-label">支持业务</view>
+        <checkbox-group bindchange="handleServiceTypeChange">
+          <label class="checkbox-item"><checkbox value="service" checked="{{form.serviceTypeChecked.service}}" color="#1f6b5c" />服务预约</label>
+          <label class="checkbox-item"><checkbox value="product" checked="{{form.serviceTypeChecked.product}}" color="#1f6b5c" />商品配送</label>
+          <label class="checkbox-item"><checkbox value="recycle" checked="{{form.serviceTypeChecked.recycle}}" color="#1f6b5c" />回收上门</label>
+        </checkbox-group>
+      </view>
+    </view>
+
+    <view class="bottom-bar">
+      <button class="secondary-btn" wx:if="{{communityId}}" bindtap="deleteCommunity" loading="{{deleting}}" disabled="{{deleting}}">删除</button>
+      <button class="primary-btn" bindtap="saveCommunity" loading="{{saving}}" disabled="{{saving}}">{{saving ? '保存中...' : '保存小区'}}</button>
+    </view>
+  </view>
+</view>

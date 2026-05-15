@@ -1,0 +1,42 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="section-card">
+      <view class="section-title">
+        <view>
+          <view class="card-title">服务小区管理</view>
+          <view class="meta-text" style="margin-top:8rpx;">维护可预约的小区白名单，支持新增、编辑、删除和开关。</view>
+        </view>
+        <button class="primary-btn community-manage__add-btn" bindtap="goToCreate">新增小区</button>
+      </view>
+    </view>
+
+    <view class="search-bar search-bar--light">
+      <input class="form-input" placeholder="搜索小区名称或地址" value="{{keyword}}" bindinput="handleSearchInput" />
+    </view>
+
+    <view class="page-stack" wx:if="{{communities.length}}">
+      <view class="section-card community-card" wx:for="{{communities}}" wx:key="id">
+        <view class="community-card__header">
+          <view class="community-card__content">
+            <view class="card-title">{{item.name}}</view>
+            <view class="meta-text" style="margin-top:8rpx;">{{item.area}}</view>
+            <view class="community-card__tags" wx:if="{{item.serviceTypeTags.length}}">
+              <view class="community-card__tag" wx:for="{{item.serviceTypeTags}}" wx:key="id">{{item.label}}</view>
+            </view>
+          </view>
+          <view class="status-pill" wx:if="{{item.serviceable}}">已开通</view>
+          <view class="chip" wx:else>未开通</view>
+        </view>
+        <view class="community-card__actions">
+          <button class="secondary-btn community-card__action" data-id="{{item.id}}" bindtap="goToEdit">编辑</button>
+          <button class="secondary-btn community-card__action" data-id="{{item.id}}" bindtap="toggleCommunity" loading="{{saving}}" disabled="{{saving}}">{{item.serviceable ? '关闭服务' : '开通服务'}}</button>
+          <button class="warn-btn community-card__action" data-id="{{item.id}}" bindtap="removeCommunity" loading="{{saving}}" disabled="{{saving}}">删除</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-card" wx:else>
+      <view class="empty-hint">暂无服务小区，请先新增。</view>
+    </view>
+  </view>
+</view>

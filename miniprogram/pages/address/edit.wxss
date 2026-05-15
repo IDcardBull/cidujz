@@ -1,0 +1,11 @@
+.address-action-btn {
+  min-width: 220rpx;
+}
+
+.address-status--ok {
+  color: #1f6b5c;
+}
+
+.address-status--warn {
+  color: #d95d39;
+}

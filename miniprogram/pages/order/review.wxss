@@ -1,0 +1,30 @@
+page {
+  background: #f4f7f5;
+}
+
+.review-stars-panel {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 12rpx;
+}
+
+.review-star-button {
+  padding: 8rpx 0;
+}
+
+.review-star-icon {
+  font-size: 52rpx;
+  color: #d7e0dc;
+  line-height: 1;
+}
+
+.review-star-icon--active {
+  color: #ffb648;
+}
+
+.review-rating-hint {
+  margin-top: 18rpx;
+  font-size: 24rpx;
+  color: #1f6b5c;
+}

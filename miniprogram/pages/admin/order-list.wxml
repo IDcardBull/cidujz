@@ -1,0 +1,46 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="section-card">
+      <view class="card-title">{{activeType === 'recycle' ? '回收订单管理' : activeType === 'product' ? '商品订单管理' : '服务订单管理'}}</view>
+      <view class="chip-row" style="margin-top:20rpx;">
+        <view
+          wx:for="{{typeOptions}}"
+          wx:key="id"
+          class="{{activeType === item.id ? 'status-pill' : 'chip'}}"
+          data-id="{{item.id}}"
+          bindtap="handleTypeTap"
+        >{{item.label}}</view>
+      </view>
+      <view class="chip-row" style="margin-top:20rpx;">
+        <view
+          wx:for="{{filterOptions}}"
+          wx:key="id"
+          class="{{activeFilter === item.id ? 'status-pill' : 'chip'}}"
+          data-id="{{item.id}}"
+          bindtap="handleFilterTap"
+        >{{item.label}}</view>
+      </view>
+    </view>
+
+    <view wx:for="{{filteredOrders}}" wx:key="id" class="order-card" bindtap="goToOrderDetail" data-id="{{item.id}}">
+      <view class="section-title">
+        <view>
+          <view class="card-title">{{item.id}} · {{item.title}}</view>
+          <view class="meta-text" style="margin-top:8rpx;">联系电话：{{item.contactText}}</view>
+        </view>
+        <view class="status-pill">{{item.statusLabel}}</view>
+      </view>
+      <view class="kv"><view class="kv__key">{{activeType === 'recycle' ? '上门时间' : '预约时间'}}</view><view class="kv__value">{{item.scheduleText}}</view></view>
+      <view class="kv"><view class="kv__key">地址</view><view class="kv__value">{{item.addressText}}</view></view>
+      <view class="kv"><view class="kv__key">派单状态</view><view class="kv__value">{{item.dispatchStatusLabel}}</view></view>
+      <view class="kv" wx:if="{{activeType === 'recycle'}}"><view class="kv__key">设备情况</view><view class="kv__value">{{item.recycleCondition || '未填写'}}</view></view>
+      <view class="kv" wx:else><view class="kv__key">评价状态</view><view class="kv__value">{{item.reviewStatus === 'completed' ? (item.reviewRating + ' 星') : '待评价'}}</view></view>
+      <view class="bottom-bar" style="position:static;margin-top:20rpx;box-shadow:none;background:#f7faf8;padding:0;">
+        <view class="secondary-btn">查看详情</view>
+        <view class="primary-btn">跟进处理</view>
+      </view>
+    </view>
+
+    <view class="empty-hint" wx:if="{{!filteredOrders.length}}">当前暂无符合条件的订单。</view>
+  </view>
+</view>

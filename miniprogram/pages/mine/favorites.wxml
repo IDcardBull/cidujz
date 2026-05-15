@@ -1,0 +1,27 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="section-card">
+      <view class="card-title">收藏服务</view>
+      <view class="subtext" style="margin-top:8rpx;">方便用户把常用服务先收藏，下一次可以直接下单。</view>
+    </view>
+
+    <view class="visual-card" wx:for="{{favoriteServices}}" wx:key="id" data-id="{{item.id}}" bindtap="goToServiceDetail">
+      <image class="visual-card__image visual-card__photo" src="{{item.image}}" mode="aspectFill"></image>
+      <view class="visual-card__body">
+        <view>
+          <view class="card-title">{{item.title}}</view>
+          <view class="visual-card__desc">{{item.desc}}</view>
+        </view>
+        <view class="visual-card__footer">
+          <view class="visual-card__meta">
+            <view class="price-inline">{{item.priceText}}</view>
+            <view class="meta-text">{{item.category}}</view>
+          </view>
+          <view class="status-pill">去下单</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-hint" wx:if="{{!favoriteServices.length}}">暂无收藏服务，可先去分类或首页浏览。</view>
+  </view>
+</view>

@@ -1,0 +1,88 @@
+<view class="container mine-page">
+  <view class="page-stack">
+    <view class="profile-card profile-card--rich">
+      <view class="profile-head">
+        <image class="profile-avatar" src="{{profile.avatar}}" mode="aspectFill"></image>
+        <view class="profile-info">
+          <block wx:if="{{profile.isLoggedIn}}">
+            <view class="profile-name-row">
+              <view class="profile-name">{{profile.name}}</view>
+              <view class="profile-edit" bindtap="goToProfileEdit">编辑资料</view>
+            </view>
+            <view class="meta-text" style="margin-top:10rpx;" wx:if="{{profile.phone}}">{{profile.phone}}</view>
+            <view class="meta-text" style="margin-top:10rpx;" wx:elif="{{profile.city}}">{{profile.city}}</view>
+            <view class="meta-text" style="margin-top:10rpx;" wx:if="{{profile.locationText}}">{{profile.locationText}}</view>
+            <view class="section-title__link" style="margin-top:14rpx;" bindtap="handleLogout">退出登录</view>
+          </block>
+          <block wx:else>
+            <view class="profile-name">还未登录</view>
+            <view class="meta-text login-hint">注册后可同步手机号和定位，头像昵称可稍后完善。</view>
+            <view class="primary-btn mine-login-btn" style="margin-top:16rpx;" bindtap="openAuthSheet">
+              微信一键注册
+            </view>
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title">
+        <view class="section-title__text">我的订单</view>
+        <view class="section-title__link" bindtap="goToOrderList">进入订单页</view>
+      </view>
+      <view class="list-item" bindtap="goToOrderList">
+        <view class="card-title">查看全部订单</view>
+        <view class="meta-text">服务订单 / 商品订单 / 回收订单</view>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">常用功能</view></view>
+      <view class="grid-two">
+        <view class="menu-card" bindtap="goToProfileEdit"><view class="card-title">个人资料</view><view class="meta-text">头像 / 昵称 / 手机号 / 定位</view></view>
+        <view class="menu-card" bindtap="goToCoupons"><view class="card-title">我的优惠券</view><view class="meta-text">新人券 / 满减券</view></view>
+        <view class="menu-card" bindtap="goToCards"><view class="card-title">我的套餐卡</view><view class="meta-text">周卡 / 月卡 / 次卡</view></view>
+        <view class="menu-card" bindtap="goToAddressEdit"><view class="card-title">地址管理</view><view class="meta-text">支持先选小区</view></view>
+        <view class="menu-card" bindtap="goToCart"><view class="card-title">购物车</view><view class="meta-text">{{cartCount ? '已加入 ' + cartCount + ' 件商品' : '查看已加入商品'}}</view></view>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">服务支持</view></view>
+      <view class="list-item" bindtap="handleContactService"><view class="card-title">联系客服</view><view class="meta-text">工作时间 08:00 - 21:00</view></view>
+      <view class="list-item" bindtap="goToHelp"><view class="card-title">帮助中心</view><view class="meta-text">下单、退款、派单说明</view></view>
+      <view class="list-item" bindtap="goToAbout"><view class="card-title">关于我们</view><view class="meta-text">景德镇本地生活服务</view></view>
+      <view class="list-item" bindtap="goToAgreement"><view class="card-title">服务协议与隐私政策</view><view class="meta-text">查看规则说明</view></view>
+    </view>
+
+    <view class="action-panel" wx:if="{{profile.role === 'admin'}}">
+      <view class="section-title"><view class="section-title__text">管理工作台</view></view>
+      <view class="subtext">仅管理员可见。进入后可查看订单、企业微信群派单、管理服务和商品。</view>
+      <view class="primary-btn" style="margin-top:20rpx;" bindtap="goToAdmin">进入管理工作台</view>
+    </view>
+  </view>
+
+  <view wx:if="{{showAuthSheet}}" class="sheet-mask" bindtap="closeAuthSheet">
+    <view class="auth-sheet" catchtap="stopSheetTap">
+      <view class="auth-sheet__handle"></view>
+      <view class="auth-sheet__title">微信一键注册</view>
+      <view class="auth-sheet__desc">用手机号快速完成注册，定位会一并同步，头像昵称稍后再补充也可以。</view>
+
+      <view class="sheet-info-card">
+        <view class="sheet-info-card__label">定位信息</view>
+        <view class="sheet-info-card__value">{{authLocationText || '正在尝试获取定位，失败后也可继续注册'}}</view>
+        <view class="sheet-info-card__link" bindtap="tryGetAuthLocation">重新获取定位</view>
+      </view>
+
+      <button
+        class="primary-btn auth-sheet__button"
+        open-type="getPhoneNumber"
+        bindgetphonenumber="handleOneTapRegister"
+        loading="{{authLoading}}"
+      >手机号一键注册</button>
+
+      <view class="auth-sheet__tip">注意：手机号授权必须在真机里点击按钮触发，开发者工具里通常拿不到 code。</view>
+      <view class="auth-sheet__cancel" bindtap="closeAuthSheet">暂不登录</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,17 @@
+.booking-chip {
+  padding: 18rpx 26rpx;
+  border-radius: 999rpx;
+  background: #f3f7f5;
+  color: #425650;
+  font-size: 26rpx;
+  line-height: 1;
+  border: 2rpx solid transparent;
+  transition: all 0.2s ease;
+}
+
+.booking-chip--active {
+  background: rgba(31, 107, 92, 0.12);
+  color: #1f6b5c;
+  border-color: #1f6b5c;
+  box-shadow: 0 10rpx 24rpx rgba(31, 107, 92, 0.12);
+}

@@ -1,0 +1,83 @@
+<view class="container">
+  <view class="page-stack" wx:if="{{product}}">
+    <view class="section-card" style="padding:0;overflow:hidden;">
+      <swiper class="home-banner-swiper" indicator-dots="{{product.galleryImages.length > 1}}" autoplay="false" circular="true">
+        <swiper-item wx:for="{{product.galleryImages}}" wx:key="*this">
+          <image class="detail-hero-image detail-hero-image--goods" src="{{item}}" mode="aspectFill"></image>
+        </swiper-item>
+      </swiper>
+      <view style="padding:28rpx;">
+        <view class="tag-row">
+          <view class="tag" wx:for="{{product.tags}}" wx:key="*this">{{item}}</view>
+        </view>
+        <view class="card-title" style="font-size:40rpx;margin-top:16rpx;">{{product.title}}</view>
+        <view class="subtext" style="margin-top:8rpx;">{{product.category}} · {{product.inventoryText}}</view>
+        <view style="margin-top:20rpx;display:flex;align-items:flex-end;gap:12rpx;">
+          <view class="price">{{product.price}}</view>
+          <view class="line-through">{{product.originalPrice}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">商品参数</view></view>
+      <view class="kv"><view class="kv__key">分类</view><view class="kv__value">{{product.category}}</view></view>
+      <view class="kv"><view class="kv__key">参数</view><view class="kv__value">{{product.paramsText}}</view></view>
+      <view class="kv"><view class="kv__key">库存</view><view class="kv__value">{{product.inventoryText}}</view></view>
+      <view class="kv"><view class="kv__key">图片数量</view><view class="kv__value">{{product.galleryImages.length}} 张</view></view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">价格说明</view></view>
+      <view class="kv"><view class="kv__key">原价</view><view class="kv__value">{{product.originalPrice}}</view></view>
+      <view class="kv"><view class="kv__key">特价</view><view class="kv__value">{{product.price}}</view></view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">保修说明</view></view>
+      <view class="subtext">{{product.warrantyText}}</view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">配送范围</view></view>
+      <view class="subtext">{{product.deliveryRangeText}}</view>
+    </view>
+
+    <view class="section-card" bindtap="goToAddressEdit">
+      <view class="section-title"><view class="section-title__text">收货地址</view></view>
+      <view class="kv"><view class="kv__key">联系人</view><view class="kv__value">{{address ? address.contactName : '请先补充地址'}}</view></view>
+      <view class="kv"><view class="kv__key">联系电话</view><view class="kv__value">{{address ? address.phone : '请先补充地址'}}</view></view>
+      <view class="kv"><view class="kv__key">完整地址</view><view class="kv__value">{{address ? (address.city + ' ' + address.community + ' ' + address.building) : '请先选择地址'}}</view></view>
+      <view class="kv" wx:if="{{address && address.locationAddress}}"><view class="kv__key">地图定位</view><view class="kv__value">{{address.locationAddress}}</view></view>
+      <view class="meta-text" style="margin-top:12rpx;color:{{address && address.serviceable ? '#1f6b5c' : '#d95d39'}};">{{address ? (address.serviceable ? '当前地址支持配送' : '当前小区暂未开通配送服务') : '点击去完善收货地址'}}</view>
+    </view>
+
+    <view class="section-card" bindtap="goToReviews">
+      <view class="section-title">
+        <view class="section-title__text">用户评价</view>
+        <view class="section-title__link">查看全部</view>
+      </view>
+      <view class="review-summary-row">
+        <view class="review-summary-score">{{reviewSummary.averageText}}</view>
+        <view class="meta-text">{{reviewSummary.total}} 条评价 · 好评率 {{reviewSummary.goodRateText}}</view>
+      </view>
+      <view class="review-preview-card" wx:for="{{reviewPreview}}" wx:key="id">
+        <view class="review-preview-card__head">
+          <view class="card-title review-preview-card__name">{{item.nickname}}</view>
+          <view class="meta-text">{{item.ratingText}}</view>
+        </view>
+        <view class="review-preview-stars">
+          <text wx:for="{{item.stars}}" wx:key="id" class="review-preview-star {{item.filled ? 'review-preview-star--filled' : ''}}">★</text>
+        </view>
+        <view class="subtext" style="margin-top:12rpx;">{{item.content}}</view>
+      </view>
+    </view>
+
+    <view class="bottom-bar">
+      <view class="secondary-btn" bindtap="goToCart">购物车{{cartCount ? '（' + cartCount + '）' : ''}}</view>
+      <view class="secondary-btn" bindtap="handleAddToCart">加入购物车</view>
+      <button class="primary-btn" bindtap="handleBuyNow" loading="{{buying}}" disabled="{{buying}}">{{buying ? '支付中...' : '立即购买'}}</button>
+    </view>
+  </view>
+  <view class="empty-hint" wx:else>暂无商品详情数据。</view>
+</view>

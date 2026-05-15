@@ -1,0 +1,86 @@
+<view class="container">
+  <view class="page-stack">
+    <view class="section-card">
+      <view class="card-title">家电回收</view>
+      <view class="subtext" style="margin-top:8rpx;">先填写回收设备信息、成色和联系人，提交后可安排上门估价。</view>
+    </view>
+
+    <view class="section-card">
+      <view class="form-item">
+        <view class="form-label">回收品类</view>
+        <view class="chip-row">
+          <view
+            wx:for="{{categoryOptions}}"
+            wx:key="*this"
+            class="booking-chip {{selectedCategory === item ? 'booking-chip--active' : ''}}"
+            data-value="{{item}}"
+            bindtap="selectCategory"
+          >{{item}}</view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">设备品牌</view>
+        <input class="form-input" placeholder="例如：海尔 / 美的 / 格力" value="{{brand}}" data-field="brand" bindinput="handleInput" />
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">使用年限</view>
+        <input class="form-input" placeholder="例如：3 年" value="{{years}}" data-field="years" bindinput="handleInput" />
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">设备情况</view>
+        <view class="chip-row">
+          <view
+            wx:for="{{conditionOptions}}"
+            wx:key="*this"
+            class="booking-chip {{selectedCondition === item ? 'booking-chip--active' : ''}}"
+            data-value="{{item}}"
+            bindtap="selectCondition"
+          >{{item}}</view>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="form-label">问题描述 / 补充信息</view>
+        <textarea class="form-textarea" placeholder="可补充型号、是否缺件、是否还能正常使用等" value="{{desc}}" data-field="desc" bindinput="handleInput"></textarea>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">上门信息</view></view>
+      <view class="form-item" bindtap="goToAddressEdit">
+        <view class="form-label">上门地址</view>
+        <view class="form-value">{{addressText || '请先完善上门地址'}}</view>
+        <view class="meta-text" wx:if="{{address && address.locationAddress}}" style="margin-top:8rpx;">地图定位：{{address.locationAddress}}</view>
+        <view class="meta-text" style="margin-top:8rpx;color:{{address && address.serviceable ? '#1f6b5c' : '#d95d39'}};">{{address ? (address.serviceable ? '当前地址支持回收上门' : '当前小区暂未开通回收服务') : '点击补充地址信息'}}</view>
+      </view>
+      <view class="form-item">
+        <view class="form-label">联系人</view>
+        <input class="form-input" placeholder="请输入联系人姓名" value="{{contactName}}" data-field="contactName" bindinput="handleInput" />
+      </view>
+      <view class="form-item">
+        <view class="form-label">联系电话</view>
+        <input class="form-input" placeholder="请输入联系电话" value="{{contactPhone}}" data-field="contactPhone" bindinput="handleInput" />
+      </view>
+      <view class="form-item">
+        <view class="form-label">期望上门时间</view>
+        <view class="picker-field booking-picker" bindtap="chooseTime">{{expectTime || '点击选择上门时间（前端占位）'}}</view>
+      </view>
+      <view class="form-item">
+        <view class="form-label">设备照片</view>
+        <view class="secondary-btn" bindtap="chooseImages">上传设备照片（前端占位）</view>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title"><view class="section-title__text">估价说明</view></view>
+      <view class="notice">提交后会先生成回收订单，后续由管理员安排上门估价。图片上传与时间选择器后续可继续完善。</view>
+    </view>
+
+    <view class="bottom-bar">
+      <button class="primary-btn booking-submit-btn" bindtap="submitPreview">提交回收信息</button>
+    </view>
+  </view>
+</view>
